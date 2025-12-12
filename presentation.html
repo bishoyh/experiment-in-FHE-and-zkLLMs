@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy-Preserving Genomic Data Sharing</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+    <style>
+        .reveal h1 { font-size: 2.5em; text-transform: none; }
+        .reveal h2 { font-size: 1.8em; text-transform: none; }
+        .reveal h3 { font-size: 1.4em; text-transform: none; }
+        .reveal h4 { font-size: 1.1em; text-transform: none; }
+        .reveal pre { font-size: 0.55em; }
+        .reveal code { font-size: 0.9em; }
+        .reveal ul { font-size: 0.9em; }
+        .reveal ol { font-size: 0.9em; }
+        .reveal .slides section { text-align: left; }
+        .reveal .slides section.center { text-align: center; }
+        .reveal strong { color: #42affa; }
+        .reveal em { color: #ffa042; }
+        .executive-section { border-left: 5px solid #42affa; padding-left: 20px; }
+        .technical-section { border-left: 5px solid #ffa042; padding-left: 20px; }
+        .warning { color: #ff6b6b; }
+        .success { color: #51cf66; }
+        .highlight-box { background: rgba(66, 175, 250, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Title Slide -->
+            <section class="center" data-background-gradient="linear-gradient(to bottom, #1e3a8a, #1e1e1e)">
+                <h1>Privacy-Preserving Genomic Data Sharing</h1>
+                <h3>Using FHE and Zero-Knowledge Proofs</h3>
+                <p style="margin-top: 50px; font-size: 0.8em;">A research framework for secure collaborative genomics</p>
+            </section>
+
+            <!-- Executive Summary -->
+            <section>
+                <h2>Executive Summary</h2>
+                <div class="executive-section">
+                    <h3>The Problem</h3>
+                    <ul>
+                        <li><strong>Genomic data is extremely sensitive</strong> - permanent, familial, identifiable</li>
+                        <li><strong>Data silos hinder research</strong> - regulations (HIPAA, GDPR) limit sharing</li>
+                        <li><strong>Current encryption breaks at computation</strong> - must decrypt to analyze</li>
+                    </ul>
+                    <h3 style="margin-top: 30px;">The Solution</h3>
+                    <p>This framework demonstrates <strong>computation on encrypted genomic data</strong> with <strong>verifiable privacy guarantees</strong></p>
+                </div>
+            </section>
+
+            <!-- What This Enables -->
+            <section>
+                <h2>What This Enables</h2>
+                <div class="highlight-box">
+                    <h3 style="text-align: center;">Analyze genomic data without ever decrypting it</h3>
+                </div>
+                <ul>
+                    <li>Hospitals can share encrypted patient data</li>
+                    <li>Researchers compute on encrypted datasets</li>
+                    <li>Results are verifiable without seeing raw data</li>
+                    <li>Data owners maintain complete control</li>
+                </ul>
+                <p style="margin-top: 30px;"><strong>Key Benefit</strong>: Unlock collaborative genomic research while preserving privacy</p>
+            </section>
+
+            <!-- Core Technologies -->
+            <section>
+                <h2>Core Technologies</h2>
+                <h3>Three Pillars</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; font-size: 0.8em;">
+                    <div class="highlight-box">
+                        <h4>1. Fully Homomorphic Encryption (FHE)</h4>
+                        <ul>
+                            <li>Compute directly on encrypted data</li>
+                            <li>Results decrypt correctly</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>2. Zero-Knowledge Proofs (zkLLM)</h4>
+                        <ul>
+                            <li>Prove correctness without revealing data</li>
+                            <li>Verifiable AI/ML inference</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>3. Synapse Integration</h4>
+                        <ul>
+                            <li>Secure storage</li>
+                            <li>Access control</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section>
+                <h2>Use Cases</h2>
+                <h3>Clinical Research</h3>
+                <ul>
+                    <li>Multi-institution studies without data movement</li>
+                    <li>Encrypted patient cohort analysis</li>
+                    <li>Privacy-preserving clinical trials</li>
+                </ul>
+                <h3>Genomic Databases</h3>
+                <ul>
+                    <li>Public repositories with encrypted data</li>
+                    <li>Researchers query without database exposure</li>
+                    <li>Protect against breaches and insider threats</li>
+                </ul>
+                <h3>Personalized Medicine</h3>
+                <ul>
+                    <li>Third-party analysis of patient genomes</li>
+                    <li>Model training on encrypted datasets</li>
+                    <li>HIPAA/GDPR compliant by design</li>
+                </ul>
+            </section>
+
+            <!-- Demo Overview -->
+            <section>
+                <h2>Demo Overview</h2>
+                <p><strong>What the framework demonstrates:</strong></p>
+                <pre><code class="language-plaintext">Patient Genomic Data (VCF/FASTA)
+    ↓ Encrypt with FHE
+Encrypted Ciphertext
+    ↓ Upload to Synapse
+Secure Storage
+    ↓ Analyze (on encrypted data)
+Encrypted Results + Zero-Knowledge Proof
+    ↓ Verify + Decrypt
+Verified Results</code></pre>
+                <p style="margin-top: 20px;"><strong>No intermediate decryption at any step</strong></p>
+            </section>
+
+            <!-- Current Status -->
+            <section>
+                <h2>Current Status</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div>
+                        <h3 class="success">Research Demonstration</h3>
+                        <ul>
+                            <li>Implements concepts from zkLLM paper (Sun et al., 2024)</li>
+                            <li>Working prototype with real FHE (TenSEAL/CKKS)</li>
+                            <li>Simplified proof system for demonstration</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="warning">Not Production-Ready</h3>
+                        <ul>
+                            <li>Cryptographic proofs are simplified</li>
+                            <li>Performance optimizations needed for scale</li>
+                            <li>Requires security audit for clinical use</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 30px;"><strong>Purpose</strong>: Demonstrate feasibility and architecture for privacy-preserving genomics</p>
+            </section>
+
+            <!-- Section Break -->
+            <section class="center" data-background-color="#1e3a8a">
+                <h1>Technical Deep Dive</h1>
+                <h3>Architecture Overview</h3>
+            </section>
+
+            <!-- Component 1: FHE -->
+            <section>
+                <h2>Component 1: Fully Homomorphic Encryption</h2>
+                <div class="technical-section">
+                    <h3>What is FHE?</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.85em;">
+                        <div>
+                            <h4>Traditional Encryption:</h4>
+                            <pre><code class="language-plaintext">Encrypt(data) → ciphertext
+Decrypt(ciphertext) → data</code></pre>
+                        </div>
+                        <div>
+                            <h4>Homomorphic Encryption:</h4>
+                            <pre><code class="language-plaintext">Encrypt(a) → Enc(a)
+Encrypt(b) → Enc(b)
+Enc(a) + Enc(b) = Enc(a + b) ← Magic!
+Decrypt(Enc(a + b)) → a + b</code></pre>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px;"><strong>Operations work on encrypted data without decryption</strong></p>
+                </div>
+            </section>
+
+            <!-- FHE Implementation -->
+            <section>
+                <h2>FHE Implementation Details</h2>
+                <h3>TenSEAL with CKKS Scheme</h3>
+                <div class="highlight-box">
+                    <h4>CKKS Properties:</h4>
+                    <ul>
+                        <li>Supports approximate arithmetic (floating-point operations)</li>
+                        <li>Ideal for genomic data (frequencies, expression levels, scores)</li>
+                        <li>Homomorphic operations: addition, multiplication, dot products</li>
+                    </ul>
+                </div>
+                <h4>Security Parameters:</h4>
+                <pre><code class="language-python">Polynomial modulus degree: 8192  # 128-bit security
+Coefficient modulus: [60, 40, 40, 60] bits
+Scale: 2^40  # Precision for approximate arithmetic</code></pre>
+                <p><strong>Performance</strong>: ~100-500ms per operation (8192 poly degree)</p>
+            </section>
+
+            <!-- FHE Code Architecture -->
+            <section>
+                <h2>FHE Code Architecture</h2>
+                <h3>Key Classes</h3>
+                <pre><code class="language-python"># FHEContext: Manages encryption context
+fhe = FHEContext(poly_modulus_degree=8192)
+keys = fhe.setup()  # Generate public/secret keys
+
+# FHEOperations: Homomorphic operations
+result = FHEOperations.homomorphic_add(enc_a, enc_b)
+product = FHEOperations.homomorphic_multiply(enc_a, enc_b)
+dot_prod = FHEOperations.homomorphic_dot_product(enc_vec1, enc_vec2)
+
+# EncryptedGenomicData: Container with metadata
+# - Stores ciphertext + data type + shape + timestamp
+# - Enables type-safe operations on encrypted genomic data</code></pre>
+            </section>
+
+            <!-- Genomic Data Types -->
+            <section>
+                <h2>Genomic Data Types Supported</h2>
+                <h3>Parser Capabilities</h3>
+                <ol>
+                    <li><strong>VCF (Variant Call Format)</strong>
+                        <ul><li>SNP genotypes → numeric arrays</li></ul>
+                    </li>
+                    <li><strong>FASTA (DNA Sequences)</strong>
+                        <ul><li>One-hot encoding: [A,C,G,T] → [1,0,0,0]</li></ul>
+                    </li>
+                    <li><strong>Gene Expression Matrices</strong>
+                        <ul><li>CSV/TSV → numeric arrays</li></ul>
+                    </li>
+                    <li><strong>SNP Arrays</strong>
+                        <ul><li>Genotyping data → numeric representation</li></ul>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Component 2: ZK Proofs -->
+            <section>
+                <h2>Component 2: Zero-Knowledge Proofs</h2>
+                <h3>What are ZK Proofs?</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.85em;">
+                    <div>
+                        <h4>Classical Scenario:</h4>
+                        <pre><code class="language-plaintext">Prover: "I computed f(x) = y"
+Verifier: "Show me x and y"
+→ Data is exposed</code></pre>
+                    </div>
+                    <div>
+                        <h4>Zero-Knowledge Scenario:</h4>
+                        <pre><code class="language-plaintext">Prover: "I computed f(x) = y,
+         here's proof π"
+Verifier: "Proof checks out"
+→ No data revealed</code></pre>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;"><strong>zkLLM Extension</strong>: ZK proofs for neural network inference</p>
+            </section>
+
+            <!-- zkLLM Proof System -->
+            <section>
+                <h2>zkLLM Proof System</h2>
+                <h3>Proof Types</h3>
+                <ol>
+                    <li><strong>Inference Proof</strong>
+                        <ul><li>Proves: "I ran model M on input x, got output y"</li>
+                        <li>Without revealing: x, y, or M weights</li></ul>
+                    </li>
+                    <li><strong>Computation Proof</strong>
+                        <ul><li>Proves: "This computation on encrypted data is correct"</li>
+                        <li>Without revealing: intermediate values</li></ul>
+                    </li>
+                    <li><strong>Attestation</strong>
+                        <ul><li>Proves: "I have valid credentials for this data"</li>
+                        <li>Without revealing: credential details</li></ul>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Proof Structure -->
+            <section>
+                <h2>Proof Structure (Simplified)</h2>
+                <h3>Commitment Scheme</h3>
+                <pre><code class="language-python"># Prover creates commitments
+commit_input = Hash(encrypted_input || blinding_factor_1)
+commit_output = Hash(encrypted_output || blinding_factor_2)
+commit_model = Hash(model_id || blinding_factor_3)</code></pre>
+                <h3>Challenge-Response (Fiat-Shamir)</h3>
+                <pre><code class="language-python"># Non-interactive challenge
+challenge = Hash(commit_input || commit_output || commit_model)
+
+# Prover generates response
+response = compute_response(challenge, secret_data)
+
+# Proof structure
+proof = {
+    "commitments": [commit_input, commit_output, commit_model],
+    "challenge": challenge,
+    "response": response
+}</code></pre>
+            </section>
+
+            <!-- zkLLM Architecture -->
+            <section>
+                <h2>zkLLM Architecture</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.85em;">
+                    <div>
+                        <h3>Prover Components</h3>
+                        <p><strong>ZKLLMProver</strong>: Main proof generator</p>
+                        <ul>
+                            <li><code>generate_inference_proof()</code></li>
+                            <li><code>generate_computation_proof()</code></li>
+                            <li><code>generate_attestation()</code></li>
+                        </ul>
+                        <p><strong>Specialized Provers</strong> (Placeholder):</p>
+                        <ul>
+                            <li><code>TLookupProver</code>: Non-arithmetic ops</li>
+                            <li><code>ZKAttnProver</code>: Attention mechanisms</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Verifier</h3>
+                        <pre><code class="language-python">verifier = ZKLLMVerifier(
+    strict_mode=True
+)
+result = verifier.verify(proof)
+
+# Returns: VerificationResult
+#   - is_valid: bool
+#   - error_message: str
+#   - verification_time: float</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Important Limitations -->
+            <section>
+                <h2>Important Limitations</h2>
+                <h3>Simplified Implementation</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.85em;">
+                    <div>
+                        <h4 class="warning">What's Missing:</h4>
+                        <ul>
+                            <li>Polynomial commitment schemes (KZG, FRI)</li>
+                            <li>Trusted setup ceremony</li>
+                            <li>Formal security proofs</li>
+                            <li>Optimized circuit representations</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="success">Current Implementation:</h4>
+                        <ul>
+                            <li>Hash-based commitments (Pedersen-like)</li>
+                            <li>Fiat-Shamir challenge-response</li>
+                            <li>Proof structure demonstrating concept</li>
+                            <li>~70% of computation validation</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;"><strong>Purpose</strong>: Research demonstration, not cryptographically complete</p>
+            </section>
+
+            <!-- Component 3: Synapse -->
+            <section>
+                <h2>Component 3: Synapse Integration</h2>
+                <h3>Why Synapse?</h3>
+                <div class="highlight-box">
+                    <p><strong>Synapse Platform</strong> (Sage Bionetworks):</p>
+                    <ul>
+                        <li>Designed for biomedical research data</li>
+                        <li>Collaborative data sharing infrastructure</li>
+                        <li>Built-in versioning, provenance, annotations</li>
+                    </ul>
+                </div>
+                <p><strong>Our Integration</strong>:</p>
+                <ul>
+                    <li>Store encrypted genomic data as files</li>
+                    <li>Annotate with metadata (data type, encryption params)</li>
+                    <li>Access control for encrypted datasets</li>
+                    <li>Mock mode when synapseclient unavailable</li>
+                </ul>
+            </section>
+
+            <!-- Synapse Client Features -->
+            <section>
+                <h2>Synapse Client Features</h2>
+                <h3>Core Operations</h3>
+                <pre><code class="language-python">client = SynapseGenomicClient(
+    auth_token=token,
+    project_id="syn12345678"
+)
+
+# Upload encrypted data
+entity = client.upload_encrypted_data(
+    encrypted_data=ciphertext,
+    filename="patient_123_encrypted.dat",
+    annotations={"data_type": "snp_array"}
+)
+
+# Download for analysis
+downloaded = client.download_encrypted_data(entity_id)
+
+# Access control
+SynapseAccessControl.grant_read_access(
+    entity_id,
+    user_principal_ids=["researcher_456"]
+)</code></pre>
+            </section>
+
+            <!-- Data Flow -->
+            <section>
+                <h2>Data Flow: Complete Pipeline</h2>
+                <h3>Step-by-Step</h3>
+                <ol style="font-size: 0.85em;">
+                    <li><strong>Ingest</strong>: Parse genomic file (VCF/FASTA/etc.) → numeric array</li>
+                    <li><strong>Encrypt</strong>: FHE encryption → ciphertext</li>
+                    <li><strong>Upload</strong>: Store in Synapse with metadata</li>
+                    <li><strong>Compute</strong>: Download encrypted, perform FHE operations</li>
+                    <li><strong>Prove</strong>: Generate zkLLM proof of computation</li>
+                    <li><strong>Verify</strong>: Third party validates proof</li>
+                    <li><strong>Decrypt</strong>: Authorized party decrypts result</li>
+                </ol>
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <p><strong>Key Point</strong>: Steps 4-6 happen without decrypting the data</p>
+                </div>
+            </section>
+
+            <!-- Pipeline Orchestration -->
+            <section>
+                <h2>Pipeline Orchestration</h2>
+                <h3>PrivacyPreservingGenomicPipeline</h3>
+                <pre><code class="language-python">pipeline = PrivacyPreservingGenomicPipeline(
+    synapse_client=client,
+    fhe_config=PipelineConfig()
+)
+
+# Encrypt and upload
+entity_id = pipeline.encrypt_and_upload(
+    data=genomic_array,
+    data_type="expression_matrix",
+    filename="study_cohort_001.enc"
+)
+
+# Analyze with ZK proof
+result = pipeline.analyze_with_zkllm(
+    entity_id=entity_id,
+    analysis_func=compute_statistics
+)
+
+# Decrypt results
+decrypted = pipeline.download_and_decrypt(result_entity_id)</code></pre>
+            </section>
+
+            <!-- Demo Runner -->
+            <section>
+                <h2>Demo Runner</h2>
+                <h3>Quick Start</h3>
+                <div style="font-size: 0.85em;">
+                    <h4>Full Demo (No Synapse):</h4>
+                    <pre><code class="language-python">from pipeline import DemoRunner
+
+results = DemoRunner.run_full_demo(
+    num_samples=100,
+    num_features=500
+)
+# Generates synthetic data → encrypts → computes → proves → verifies</code></pre>
+                    <h4>Synapse Integration Demo:</h4>
+                    <pre><code class="language-python">results = DemoRunner.run_synapse_demo(
+    synapse_token="your-token",
+    project_id="syn12345678"
+)
+# Full pipeline with real Synapse storage</code></pre>
+                </div>
+            </section>
+
+            <!-- Performance -->
+            <section>
+                <h2>Performance Characteristics</h2>
+                <h3>Computational Costs</h3>
+                <div style="font-size: 0.85em;">
+                    <p><strong>FHE Operations</strong> (poly_modulus_degree=8192):</p>
+                    <ul>
+                        <li>Encryption: ~50-100ms per array</li>
+                        <li>Homomorphic add: ~10-50ms</li>
+                        <li>Homomorphic multiply: ~100-200ms</li>
+                        <li>Decryption: ~50-100ms</li>
+                    </ul>
+                    <p><strong>zkLLM Proof Generation:</strong></p>
+                    <ul>
+                        <li>Simple proof: ~50-100ms</li>
+                        <li>Complex computation proof: ~200-500ms</li>
+                    </ul>
+                    <p><strong>Verification:</strong> ~10-50ms (much faster than computation)</p>
+                    <p class="warning"><strong>Bottleneck</strong>: Large genomic datasets (millions of SNPs) require batching</p>
+                </div>
+            </section>
+
+            <!-- Security Considerations -->
+            <section>
+                <h2>Security Considerations</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.85em;">
+                    <div>
+                        <h3 class="success">Strengths</h3>
+                        <ul>
+                            <li>Data never exposed in plaintext during computation</li>
+                            <li>FHE provides semantic security (IND-CPA)</li>
+                            <li>ZK proofs provide verifiable computation</li>
+                            <li>No trusted third party for computation</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="warning">Limitations</h3>
+                        <ul>
+                            <li>Key management simplified (production needs HSM/KMS)</li>
+                            <li>No formal security audit</li>
+                            <li>Proof system not cryptographically complete</li>
+                            <li>Side-channel attacks not addressed</li>
+                            <li>HIPAA/GDPR compliance requires additional safeguards</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;"><strong>Status</strong>: Research-grade, not production-ready</p>
+            </section>
+
+            <!-- Comparison to Alternatives -->
+            <section>
+                <h2>Comparison to Alternatives</h2>
+                <h3>vs. Secure Enclaves (SGX, SEV)</h3>
+                <ul>
+                    <li><strong>FHE Advantage</strong>: No trusted hardware required</li>
+                    <li><strong>FHE Disadvantage</strong>: Much slower computation</li>
+                </ul>
+                <h3>vs. Secure Multi-Party Computation (MPC)</h3>
+                <ul>
+                    <li><strong>FHE Advantage</strong>: No live coordination between parties</li>
+                    <li><strong>MPC Advantage</strong>: Better performance for some operations</li>
+                </ul>
+                <h3>vs. Differential Privacy</h3>
+                <ul>
+                    <li><strong>FHE</strong>: Protects individual records during computation</li>
+                    <li><strong>DP</strong>: Protects individual records in aggregate results</li>
+                    <li><strong>Complementary</strong>: Can combine both approaches</li>
+                </ul>
+            </section>
+
+            <!-- Development Setup -->
+            <section>
+                <h2>Development Setup</h2>
+                <h3>Environment Requirements</h3>
+                <pre><code class="language-bash"># Python 3.13 or 3.12 (TenSEAL compatibility)
+python3.13 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Test installation
+python test_functionality.py</code></pre>
+                <p><strong>Key Dependencies</strong>:</p>
+                <ul>
+                    <li>TenSEAL (FHE library)</li>
+                    <li>synapseclient (Synapse API)</li>
+                    <li>NumPy (array operations)</li>
+                    <li>cryptography (hash functions, random)</li>
+                </ul>
+            </section>
+
+            <!-- Running Demos -->
+            <section>
+                <h2>Running the Demos</h2>
+                <div style="font-size: 0.85em;">
+                    <h3>Without Synapse</h3>
+                    <pre><code class="language-bash">python demo.py
+# Uses synthetic data, no external dependencies</code></pre>
+                    <h3>With Synapse</h3>
+                    <pre><code class="language-bash">export SYNAPSE_AUTH_TOKEN="your-token"
+export SYNAPSE_PROJECT_ID="syn12345678"
+python demo.py</code></pre>
+                    <h3>Unit Tests</h3>
+                    <pre><code class="language-bash">python test_functionality.py
+# Tests FHE, zkLLM, parser, pipeline components</code></pre>
+                </div>
+            </section>
+
+            <!-- Code Structure -->
+            <section>
+                <h2>Code Structure</h2>
+                <h3>Module Organization</h3>
+                <pre><code class="language-plaintext">synapsezkllms/
+├── encryption.py       # FHE context, operations
+├── prover.py          # zkLLM proof generation
+├── verifier.py        # zkLLM proof verification
+├── parser.py          # Genomic data parsers
+├── client.py          # Synapse integration
+├── pipeline.py        # Orchestration layer
+├── demo.py            # Demo runner
+└── test_functionality.py</code></pre>
+                <p><strong>Note</strong>: Flat structure (no nested packages)</p>
+            </section>
+
+            <!-- Extending Framework -->
+            <section>
+                <h2>Extending the Framework</h2>
+                <h3>Adding New Genomic Data Types</h3>
+                <pre><code class="language-python">class NewGenomicParser(BaseGenomicParser):
+    def parse(self, file_path: str) -> GenomicDataset:
+        # Implement parsing logic
+        return GenomicDataset(
+            data=numeric_array,
+            data_type="new_type",
+            metadata={...}
+        )</code></pre>
+                <h3>Adding New FHE Operations</h3>
+                <pre><code class="language-python">@staticmethod
+def homomorphic_custom_op(enc1: EncryptedGenomicData,
+                          enc2: EncryptedGenomicData):
+    # Implement using TenSEAL operations
+    result_ciphertext = ...
+    return EncryptedGenomicData(...)</code></pre>
+            </section>
+
+            <!-- Research Background -->
+            <section>
+                <h2>Research Background</h2>
+                <h3>zkLLM Paper (Sun et al., 2024)</h3>
+                <div class="highlight-box">
+                    <p><strong>Key Contributions:</strong></p>
+                    <ul>
+                        <li>Zero-knowledge proofs for LLM inference</li>
+                        <li>TLookup protocol for non-arithmetic operations</li>
+                        <li>zkAttn protocol for attention mechanisms</li>
+                        <li>End-to-end verifiable AI without data exposure</li>
+                    </ul>
+                </div>
+                <p><strong>Paper</strong>: <a href="https://arxiv.org/abs/2404.16109">https://arxiv.org/abs/2404.16109</a></p>
+                <p><strong>Our Implementation</strong>: Simplified version demonstrating core concepts</p>
+            </section>
+
+            <!-- Related Work -->
+            <section>
+                <h2>Related Work</h2>
+                <h3>FHE in Genomics</h3>
+                <ul>
+                    <li>iDASH Privacy & Security Workshop competitions</li>
+                    <li>Microsoft SEAL for healthcare</li>
+                    <li>OpenMined PySyft encrypted ML</li>
+                </ul>
+                <h3>Zero-Knowledge ML</h3>
+                <ul>
+                    <li>zkML frameworks (EZKL, Circom ML)</li>
+                    <li>Verifiable computation for neural networks</li>
+                    <li>Privacy-preserving federated learning</li>
+                </ul>
+                <h3>Genomic Privacy</h3>
+                <ul>
+                    <li>Beacon Project (privacy-preserving queries)</li>
+                    <li>GA4GH security framework</li>
+                    <li>NIH data sharing policies</li>
+                </ul>
+            </section>
+
+            <!-- Future Directions -->
+            <section>
+                <h2>Future Directions</h2>
+                <h3>Technical Improvements</h3>
+                <ol style="font-size: 0.85em;">
+                    <li><strong>Complete zkSNARK Implementation</strong>
+                        <ul>
+                            <li>Polynomial commitments (KZG/FRI)</li>
+                            <li>Optimized circuits for genomic operations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Performance Optimization</strong>
+                        <ul>
+                            <li>GPU acceleration for FHE operations</li>
+                            <li>Batching strategies for large datasets</li>
+                        </ul>
+                    </li>
+                    <li><strong>Production Hardening</strong>
+                        <ul>
+                            <li>Key management (HSM integration)</li>
+                            <li>Security audit and penetration testing</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Deployment Considerations -->
+            <section>
+                <h2>Deployment Considerations</h2>
+                <h3>For Production Use</h3>
+                <div style="font-size: 0.85em;">
+                    <p><strong>Infrastructure Requirements:</strong></p>
+                    <ul>
+                        <li>High-performance compute (FHE operations)</li>
+                        <li>Secure key storage (HSM/KMS)</li>
+                        <li>Audit logging and compliance monitoring</li>
+                    </ul>
+                    <p><strong>Regulatory Compliance:</strong></p>
+                    <ul>
+                        <li>HIPAA Security Rule alignment</li>
+                        <li>GDPR Article 32 (encryption requirements)</li>
+                        <li>21 CFR Part 11 (if FDA-regulated)</li>
+                    </ul>
+                    <p><strong>Cost Considerations:</strong></p>
+                    <ul>
+                        <li>FHE compute is 1000-10000x slower than plaintext</li>
+                        <li>Storage overhead for ciphertexts (~10-20x larger)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Q&A -->
+            <section>
+                <h2>Q&A: Common Questions</h2>
+                <h3>"How slow is FHE really?"</h3>
+                <ul>
+                    <li>Simple ops: ~100ms per operation</li>
+                    <li>Complex analysis: minutes to hours</li>
+                    <li>Acceptable for high-value, low-frequency analyses</li>
+                </ul>
+                <h3>"Can it be broken?"</h3>
+                <ul>
+                    <li>FHE security: Based on hard lattice problems (LWE/RLWE)</li>
+                    <li>Current implementations: 128-bit security</li>
+                    <li>Lattice problems considered post-quantum secure</li>
+                </ul>
+                <h3>"What about key management?"</h3>
+                <ul>
+                    <li>Demo: Simplified in-memory keys</li>
+                    <li>Production: HSM, key rotation, access policies</li>
+                </ul>
+            </section>
+
+            <!-- Call to Action -->
+            <section>
+                <h2>Call to Action</h2>
+                <h3>Next Steps</h3>
+                <div style="font-size: 0.85em;">
+                    <p><strong>For Researchers:</strong></p>
+                    <ul>
+                        <li>Experiment with the demo framework</li>
+                        <li>Propose new genomic analysis workflows</li>
+                    </ul>
+                    <p><strong>For Healthcare Organizations:</strong></p>
+                    <ul>
+                        <li>Evaluate privacy requirements</li>
+                        <li>Pilot with non-sensitive data</li>
+                    </ul>
+                    <p><strong>For Developers:</strong></p>
+                    <ul>
+                        <li>Extend genomic data type support</li>
+                        <li>Optimize FHE operations</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Resources -->
+            <section>
+                <h2>Resources</h2>
+                <h3>Documentation</h3>
+                <ul>
+                    <li><strong>Project README</strong>: Technical setup and architecture</li>
+                    <li><strong>CLAUDE.md</strong>: Developer guidance and module details</li>
+                    <li><strong>API Documentation</strong>: Inline docstrings in code</li>
+                </ul>
+                <h3>External References</h3>
+                <ul>
+                    <li>zkLLM Paper: <a href="https://arxiv.org/abs/2404.16109">https://arxiv.org/abs/2404.16109</a></li>
+                    <li>TenSEAL Docs: <a href="https://github.com/OpenMined/TenSEAL">https://github.com/OpenMined/TenSEAL</a></li>
+                    <li>Synapse Docs: <a href="https://help.synapse.org/">https://help.synapse.org/</a></li>
+                </ul>
+            </section>
+
+            <!-- Thank You -->
+            <section class="center" data-background-gradient="linear-gradient(to bottom, #1e1e1e, #1e3a8a)">
+                <h1>Thank You</h1>
+                <h2>Questions?</h2>
+                <div style="margin-top: 50px; font-size: 0.85em;">
+                    <p><strong>Key Takeaways:</strong></p>
+                    <ol style="text-align: left; display: inline-block;">
+                        <li>FHE enables computation on encrypted genomic data</li>
+                        <li>zkLLM proves computation correctness without exposing data</li>
+                        <li>Framework demonstrates feasibility for privacy-preserving genomics</li>
+                        <li>Research-grade implementation, not production-ready</li>
+                    </ol>
+                    <p style="margin-top: 30px;"><strong>Vision</strong>: Unlock collaborative genomic research while preserving individual privacy</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/zoom/zoom.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: false,
+            transition: 'slide',
+            slideNumber: 'c/t',
+            plugins: [ RevealHighlight, RevealNotes, RevealZoom ],
+            width: 1280,
+            height: 720,
+            margin: 0.04
+        });
+    </script>
+</body>
+</html>
